@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Token - The Ark of Hope</title>
+<style>
+  body { font-family: 'Georgia', serif; margin: 0; padding: 0; color: #fff;
+    background: url('ChatGPT Image 25 ส.ค. 2568 16_47_19.png') no-repeat center center fixed;
+    background-size: cover; line-height: 1.7; overflow-x: hidden; perspective: 1000px; }
+  header { text-align: center; padding: 50px 20px; background: rgba(0,0,0,0.6); position: relative; }
+  header img { width: 150px; margin-bottom: 15px; transition: transform 0.3s; }
+  header img:hover { transform: scale(1.05); }
+  header h1 { font-size: 2.8em; margin: 0; color: #ffd700; }
+  header p { font-size: 1.2em; opacity: 0.9; }
+  .cta-buttons { margin-top: 20px; }
+  .cta-buttons a, .cta-buttons button { display: inline-block; padding: 12px 25px; margin: 10px;
+    font-size: 1.1em; font-weight: bold; text-decoration: none; color: #003366;
+    background: #ffd700; border-radius: 8px; border: none; cursor: pointer; transition: 0.3s; }
+  .cta-buttons a:hover, .cta-buttons button:hover { background: #ffcc00; transform: scale(1.05); }
+  section { max-width: 900px; margin: auto; padding: 35px 20px; background: rgba(0,0,0,0.65);
+    border-radius: 15px; margin-top: 30px; position: relative; z-index: 2; }
+  section h2 { text-align: center; font-size: 2em; color: #ffd700; }
+  ul { list-style: none; padding: 0; }
+  ul li { margin: 15px 0; padding-left: 25px; position: relative; }
+  ul li::before { content: '⚓'; position: absolute; left: 0; }
+  .quote { text-align: center; font-style: italic; margin: 30px 0; font-size: 1.3em; color: #ffd700; }
+  footer { text-align: center; padding: 20px; background: rgba(0,0,0,0.7); margin-top: 50px; position: relative; z-index: 2; }
+  #walletInfo { margin-top: 20px; text-align: center; font-size: 1.1em; }
+  #walletInfo p:hover { color: #ffcc00; cursor: pointer; }
+
+  /* Language Selector */
+  #languageSelector { position: absolute; top: 15px; right: 15px; z-index: 10; }
+  .lang-btn { background: #ffd700; color: #003366; border: none; border-radius: 5px; margin-left: 5px;
+    padding: 5px 10px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+  .lang-btn:hover { background: #ffcc00; }
+
+  /* Noah 3D Animation */
+  .noah-container { position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%) rotateX(0deg) rotateY(0deg);
+    width: 220px; height: 120px; z-index: 1; animation: float 6s ease-in-out infinite; }
+  .noah-ship { width: 100%; height: 100%; background: url('noah-ship.png') no-repeat center/contain; position: relative; transform-style: preserve-3d; }
+  .glow { position: absolute; top: -20px; left: -20px; width: 260px; height: 160px;
+    background: radial-gradient(circle, rgba(255,215,0,0.5) 0%, rgba(255,215,0,0) 70%); border-radius: 50%;
+    animation: glowPulse 2s infinite alternate; }
+  .waves { position: absolute; bottom: 0; left: 0; width: 200%; height: 50px; background: url('waves.png') repeat-x; animation: waveMove 8s linear infinite; }
+  .particles { position: absolute; width: 100%; height: 100%; pointer-events: none; top: 0; left: 0; }
+  .particle { position: absolute; width: 5px; height: 5px; background: gold; border-radius: 50%; opacity: 0.8; animation: particleMove linear infinite; }
+
+  @keyframes float { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,-15px); } }
+  @keyframes glowPulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.1); opacity: 0.4; } }
+  @keyframes waveMove { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @keyframes particleMove { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+
+  @media (max-width: 600px) { .noah-container { width: 150px; height: 80px; bottom: 40px; } .glow { width: 180px; height: 100px; top: -15px; left: -15px; } }
+</style>
+</head>
+<body>
+
+<!-- Language Selector -->
+<div id="languageSelector">
+  <button class="lang-btn" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="zh">中</button>
+  <button class="lang-btn" data-lang="th">ไทย</button>
+</div>
+
+<header>
+<img src="noah-logo.png" alt="Noah Token Logo">
+<h1 id="headerTitle">Noah Token</h1>
+<p id="headerSubtitle">"The Ark of Hope and the Journey to Tomorrow"</p>
+<div class="cta-buttons">
+  <a href="https://exchange-link.com" target="_blank" id="buyBtn">🚀 Buy NOAH Token</a>
+  <button id="connectWallet">💰 Connect Wallet</button>
+  <a href="whitepaper.pdf" target="_blank" id="whitepaperBtn">📜 Read Whitepaper</a>
+</div>
+<div id="walletInfo">
+  <p id="walletAddress">Not connected</p>
+  <p id="walletBalance"></p>
+  <p id="tokenBalance"></p>
+</div>
+</header>
+
+<section>
+<p id="sectionPara1">Once upon a time, the world of finance was swallowed by a great storm. Waves of <strong>volatility</strong> crashed endlessly, sweeping away dreams and leaving many hopeless.</p>
+<p id="sectionPara2">In the midst of this chaos, a <strong>ship of light</strong> appeared on the horizon. It was the <strong>Ark of Noah</strong> — built to carry every soul safely across the raging waters of the economy.</p>
+<p id="sectionPara3">Onboard this ark, there was a magical token known as <strong>Noah Token</strong>. This token was more than just currency — it was a <strong>ticket of passage</strong>, granting its holders a place on the ark and a journey toward a new land filled with prosperity and peace.</p>
+<h2 id="sectionTitle">✨ The Secret of Noah Token</h2>
+<ul>
+<li id="list1">Created for <strong>survival and hope together</strong>, not just individual wealth.</li>
+<li id="list2">Its light shines brighter when people <strong>share and unite</strong>.</li>
+<li id="list3">When the storm clears, a <strong>rainbow of hope</strong> will guide everyone to a new tomorrow.</li>
+</ul>
+<div class="quote" id="quoteText">“Noah – The Token of Hope and the Journey to Tomorrow.”</div>
+</section>
+
+<footer>&copy; 2025 Noah Token. All Rights Reserved.</footer>
+
+<div class="noah-container" id="noahContainer">
+  <div class="glow"></div>
+  <div class="noah-ship"></div>
+  <div class="particles" id="particles"></div>
+  <div class="waves"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@solana/web3.js@1.73.0/lib/index.iife.js"></script>
+<script>
+// Multi-language content
+const translations = {
+  en: {
+    headerTitle: 'Noah Token', headerSubtitle: '"The Ark of Hope and the Journey to Tomorrow"',
+    buyBtn: '🚀 Buy NOAH Token', whitepaperBtn: '📜 Read Whitepaper',
+    sectionPara1: 'Once upon a time, the world of finance was swallowed by a great storm. Waves of volatility crashed endlessly, sweeping away dreams and leaving many hopeless.',
+    sectionPara2: 'In the midst of this chaos, a ship of light appeared on the horizon. It was the Ark of Noah — built to carry every soul safely across the raging waters of the economy.',
+    sectionPara3: 'Onboard this ark, there was a magical token known as Noah Token. This token was more than just currency — it was a ticket of passage, granting its holders a place on the ark and a journey toward a new land filled with prosperity and peace.',
+    sectionTitle: '✨ The Secret of Noah Token',
+    list1: 'Created for survival and hope together, not just individual wealth.',
+    list2: 'Its light shines brighter when people share and unite.',
+    list3: 'When the storm clears, a rainbow of hope will guide everyone to a new tomorrow.',
+    quoteText: '“Noah – The Token of Hope and the Journey to Tomorrow.”'
+  },
+  zh: {
+    headerTitle: '诺亚币', headerSubtitle: '“希望之方舟与通往明日的旅程”',
+    buyBtn: '🚀 购买NOAH Token', whitepaperBtn: '📜 阅读白皮书',
+    sectionPara1: '从前，金融世界被一场巨大的风暴吞没。波涛汹涌，梦想被席卷，许多人失去了希望。',
+    sectionPara2: '在这混乱中，一艘光之船出现在地平线上。它是诺亚方舟——为每个灵魂安全渡过经济汹涌之水而建。',
+    sectionPara3: '在这方舟上，有一种神奇的代币称为诺亚币。它不仅仅是货币，而是通行证，让持有人在方舟上获得一席之地，迈向充满繁荣与和平的新天地。',
+    sectionTitle: '✨ 诺亚币的秘密',
+    list1: '为了共同生存和希望而创建，而不仅是个人财富。',
+    list2: '当人们分享与团结时，它的光芒会更加耀眼。',
+    list3: '风暴过去后，希望的彩虹将引导大家走向新的明天。',
+    quoteText: '“诺亚——希望之币与通往明日的旅程。”'
+  },
+  th: {
+    headerTitle: 'โนอาห์ โทเค็น', headerSubtitle: '“เรือแห่งความหวังและการเดินทางสู่วันพรุ่งนี้”',
+    buyBtn: '🚀 ซื้อ NOAH Token', whitepaperBtn: '📜 อ่าน Whitepaper',
+    sectionPara1: 'กาลครั้งหนึ่ง โลกการเงินถูกกลืนด้วยพายุใหญ่ คลื่นความผันผวนซัดกระหน่ำ ความฝันถูกพัดพา หลายคนสิ้นหวัง',
+    sectionPara2: 'ท่ามกลางความโกลาหล เรือแห่งแสงปรากฏบนขอบฟ้า นั่นคือ เรือโนอาห์ — สร้างขึ้นเพื่อพาทุกชีวิตข้ามน้ำเศรษฐกิจอย่างปลอดภัย',
+    sectionPara3: 'บนเรือลำนั้น มีโทเค็นวิเศษเรียกว่า โนอาห์ โทเค็น มันไม่ใช่แค่สกุลเงิน แต่เป็นตั๋วพาท่านไปสู่ดินแดนใหม่ที่เต็มไปด้วยความเจริญและสันติ',
+    sectionTitle: '✨ ความลับของโนอาห์ โทเค็น',
+    list1: 'สร้างขึ้นเพื่อการอยู่รอดและความหวังร่วมกัน ไม่ใช่แค่ความมั่งคั่งส่วนตัว',
+    list2: 'แสงของมันจะสว่างขึ้นเมื่อผู้คนแบ่งปันและรวมกัน',
+    list3: 'เมื่อพายุสงบ สายรุ้งแห่งความหวังจะนำทุกคนไปสู่วันพรุ่งนี้ใหม่',
+    quoteText: '“โนอาห์ – โทเค็นแห่งความหวังและการเดินทางสู่วันพรุ่งนี้”'
+  }
+};
+
+// Language switch function
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.getAttribute('data-lang');
+    Object.keys(translations[lang]).forEach(id => {
+      const el = document.getElementById(id);
+      if(el) el.innerText = translations[lang][id];
+    });
+  });
+});
+
+// ... Existing wallet + animation code goes here ...
+</script>
+</body>
+</html>
